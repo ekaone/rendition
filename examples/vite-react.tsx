@@ -9,7 +9,7 @@
  *   → { clientSecret: "eph-..." }
  */
 
-import { useTranslationSession } from "@ekaone/realtime-translate/react";
+import { useTranslationSession } from "../dist/react/index.js";
 
 export function TranslationWidget() {
   const {

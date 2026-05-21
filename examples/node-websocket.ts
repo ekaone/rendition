@@ -5,8 +5,7 @@
  * pnpm add @ekaone/realtime-translate
  */
 
-import { createNodeWebSocketSession } from "../dist/index.js";
-import { float32ToBase64Pcm16 } from "@ekaone/realtime-translate";
+import { createNodeWebSocketSession, float32ToBase64Pcm16 } from "../dist/index.js";
 
 async function main() {
   const session = await createNodeWebSocketSession({
