@@ -162,7 +162,7 @@ export class WebSocketSession implements TranslationSession {
  * Supports Authorization and OpenAI-Safety-Identifier headers.
  *
  * Usage:
- *   import { createNodeWebSocketSession } from "@ekaone/realtime-translate"
+ *   import { createNodeWebSocketSession } from "@ekaone/rendition"
  *   const session = await createNodeWebSocketSession({ apiKey, targetLanguage })
  */
 export async function createNodeWebSocketSession(
