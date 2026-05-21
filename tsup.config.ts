@@ -16,4 +16,10 @@ export default defineConfig([
     sourcemap: true,
     external: ["react", "react-dom"],
   },
+  {
+    entry: { "utils/index": "src/utils/index.ts" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+  },
 ]);

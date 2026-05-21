@@ -128,6 +128,10 @@ export interface UseTranslationSessionResult {
   outputTranscript: string;
   /** Accumulated source transcript. */
   inputTranscript: string;
+  /** True while translated transcript deltas are actively arriving (~700 ms idle timeout). */
+  isSpeaking: boolean;
+  /** The local mic MediaStream (WebRTC transport only). Null for WebSocket or before connect. */
+  mediaStream: MediaStream | null;
   /** Connect and start the session. */
   connect(): Promise<void>;
   /** Gracefully close the session. */

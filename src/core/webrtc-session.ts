@@ -23,11 +23,16 @@ export class WebRTCSession implements TranslationSession {
   private _emitter = new TypedEmitter();
   private _status: TranslationSessionStatus = "idle";
   private _audioContext: AudioContext | null = null;
+  private _mediaStream: MediaStream | null = null;
 
   constructor(private readonly _config: TranslationSessionConfig) {}
 
   get status(): TranslationSessionStatus {
     return this._status;
+  }
+
+  get mediaStream(): MediaStream | null {
+    return this._mediaStream;
   }
 
   on<T extends TranslationServerEvent["type"]>(
@@ -63,11 +68,11 @@ export class WebRTCSession implements TranslationSession {
     };
 
     // 3. Attach mic track (or provided stream)
-    const mediaStream =
+    this._mediaStream =
       stream ??
       (await navigator.mediaDevices.getUserMedia({ audio: true }));
-    for (const track of mediaStream.getAudioTracks()) {
-      this._pc.addTrack(track, mediaStream);
+    for (const track of this._mediaStream.getAudioTracks()) {
+      this._pc.addTrack(track, this._mediaStream);
     }
 
     // 4. Open data channel for events
@@ -130,6 +135,7 @@ export class WebRTCSession implements TranslationSession {
     this._dc?.close();
     this._pc?.close();
     await this._audioContext?.close();
+    this._mediaStream = null;
     this._setStatus("closed");
     this._emitter.emit({ type: "session.closed" });
   }

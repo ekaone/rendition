@@ -174,10 +174,16 @@ Run: `pnpm test` — all 26 tests must pass before any PR.
 
 ---
 
+## v0.1.0 shipped
+
+- `/utils` subpath export (`@ekaone/rendition/utils`) — `float32ToBase64Pcm16`, `base64Pcm16ToFloat32`, `playPcm16Delta`
+- `useTranslationSession` — `isSpeaking` boolean (700 ms debounce on output transcript deltas)
+- `useTranslationSession` — `mediaStream: MediaStream | null` (WebRTC mic stream, for mute/replace)
+- `WebRTCSession.mediaStream` getter exposing the local mic `MediaStream`
+- Fixed `"types "` typo in `package.json` exports map
+- Demo app at `examples/demo/` (Vite + React, path-aliased to local `dist/`)
+
 ## v0.2.0 planned
 
-- Move audio utilities to `/utils` subpath export
-- `useTranslationSession` — expose `isSpeaking` boolean derived from transcript delta activity
-- WebRTC: expose `MediaStream` ref so callers can mute/replace the mic track
 - Conversational mode helper: `createBidirectionalSession(configA, configB)` — two sessions, two directions
 - `@ekaone/pcm-utils` candidate if other packages need PCM utilities

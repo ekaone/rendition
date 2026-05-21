@@ -42,10 +42,13 @@ export function useTranslationSession(
   const [status, setStatus] = useState<TranslationSessionStatus>("idle");
   const [outputTranscript, setOutputTranscript] = useState("");
   const [inputTranscript, setInputTranscript] = useState("");
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [mediaStream, setMediaStream] = useState<MediaStream | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const sessionRef = useRef<TranslationSession | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const isSpeakingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Determine effective transport
   const effectiveTransport =
@@ -73,6 +76,7 @@ export function useTranslationSession(
       if (effectiveTransport === "webrtc") {
         const s = new WebRTCSession(config);
         await s.connect();
+        setMediaStream(s.mediaStream);
         session = s;
       } else {
         const s = new WebSocketSession(config);
@@ -101,6 +105,9 @@ export function useTranslationSession(
 
       session.on("session.output_transcript.delta", (evt) => {
         setOutputTranscript((prev) => prev + evt.delta);
+        setIsSpeaking(true);
+        if (isSpeakingTimerRef.current) clearTimeout(isSpeakingTimerRef.current);
+        isSpeakingTimerRef.current = setTimeout(() => setIsSpeaking(false), 700);
       });
 
       session.on("session.input_transcript.delta", (evt) => {
@@ -146,6 +153,12 @@ export function useTranslationSession(
     sessionRef.current = null;
     await audioContextRef.current?.close();
     audioContextRef.current = null;
+    if (isSpeakingTimerRef.current) {
+      clearTimeout(isSpeakingTimerRef.current);
+      isSpeakingTimerRef.current = null;
+    }
+    setIsSpeaking(false);
+    setMediaStream(null);
     setStatus("closed");
   }, []);
 
@@ -168,6 +181,8 @@ export function useTranslationSession(
     status,
     outputTranscript,
     inputTranscript,
+    isSpeaking,
+    mediaStream,
     connect,
     disconnect,
     appendAudio,

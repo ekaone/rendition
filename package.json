@@ -1,6 +1,6 @@
 {
   "name": "@ekaone/rendition",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "OpenAI Realtime Translation SDK, WebSocket + WebRTC, React hooks, zero-dependency core",
   "keywords": [
     "openai",
@@ -35,9 +35,14 @@
       "require": "./dist/index.cjs"
     },
     "./react": {
-      "types ": "./dist/react/index.d.ts",
+      "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.js",
       "require": "./dist/react/index.cjs"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "require": "./dist/utils/index.cjs"
     }
   },
   "publishConfig": {
