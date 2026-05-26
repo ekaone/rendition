@@ -7,7 +7,7 @@ import type {
 } from "../types/index.js";
 
 const WEBRTC_SESSION_ENDPOINT =
-  "https://api.openai.com/v1/realtime/translations/sessions";
+  "https://api.openai.com/v1/realtime/translations";
 
 /**
  * WebRTC-based translation session.
